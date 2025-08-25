@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Soporte - FOODLY</title>
+      <link rel="stylesheet" href="contacto.css">
+<style>
+  body {
+    font-family: 'Century Gothic', sans-serif;
+    background-color: #fff8f4;
+    padding: 40px;
+    text-align: center;
+  }
+  h2 {
+    color: #16a085;
+    margin-bottom: 40px;
+  }
+  .support-options {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .support-card {
+    cursor: pointer;
+    background: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 220px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    user-select: none;
+  }
+  .support-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .card-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 24px;
+    color: #2c3e50;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .card-description {
+    font-size: 16px;
+    color: #7f8c8d;
+  }
+    
+    
+</style>
+</head>
+<body>
+    <div class="banner">
+  </div>
+    
+   	<nav class="navegacion">
+		<ul class="menu">
+
+			<li class="first-item">
+				<a href="inicio.html">
+					<img src="inicio.png" alt="" class="imagen">
+					<span class="text-item">Inicio</span>
+					<span class="down-item"></span>
+                    
+				</a>
+			</li>
+
+			<li>
+				<a href="menu.html">
+					<img src="menu.png" alt="" class="imagen">
+					<span class="text-item">El menu</span>
+					<span class="down-item"></span>
+				</a>
+			</li>
+
+			<li>
+				<a href="quienes.html">
+					<img src="quienes.png" alt="" class="imagen">
+					<span class="text-item">Quienes somos</span>
+					<span class="down-item"></span>
+				</a>
+			</li>
+
+			<li>
+				<a href="afiliate.html">
+					<img src="afiliate.png" alt="" class="imagen">
+					<span class="text-item">Afiliate</span>
+					<span class="down-item"></span>
+				</a>
+            </li>
+            <li>
+				<a href="preguntas.html">
+					<img src="preguntas.png" alt="" class="imagen">
+					<span class="text-item">Preguntas frecuentes</span>
+					<span class="down-item"></span>
+				</a>
+            </li>
+            <li>
+				<a href="contacto.html">
+					<img src="contacto.png" alt="" class="imagen">
+					<span class="text-item">Contacto</span>
+					<span class="down-item"></span>
+				</a>
+            </li>
+        </ul>
+	</nav>
+
+<h2>¿En qué podemos ayudarte?</h2>
+
+<div class="support-options">
+  <div class="support-card" data-text="Problemas con mi Pedido">
+    <div class="card-icon">🍽️</div>
+    <div class="card-title">Pedido</div>
+    <div class="card-description">Problemas con mi pedido o entrega</div>
+  </div>
+
+  <div class="support-card" data-text="Problemas de Pago">
+    <div class="card-icon">💳</div>
+    <div class="card-title">Pago</div>
+    <div class="card-description">Problemas con pagos o reembolsos</div>
+  </div>
+
+  <div class="support-card" data-text="Problemas de Cuenta">
+    <div class="card-icon">👤</div>
+    <div class="card-title">Cuenta</div>
+    <div class="card-description">Problemas para acceder o cambiar datos</div>
+  </div>
+
+  <div class="support-card" data-text="Otro problema o consulta">
+    <div class="card-icon">❓</div>
+    <div class="card-title">Otro</div>
+    <div class="card-description">Sugerencias, quejas o dudas generales</div>
+  </div>
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.support-card');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const texto = card.dataset.text;
+      const asunto = `Consulta Foodly - ${texto}`;
+      const cuerpo = `Hola, quiero más información sobre: ${texto}.`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=foodly12btpi1@gmail.com&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+
+      window.open(gmailUrl, '_blank');
+    });
+  });
+</script>
+    <footer>
+  <div class="footer-content">
+    <div class="footer-text">
+      <p>
+        &copy; Foodly creado por los estudiantes de duodécimo grado sección "1" promo 2025<br>
+        "Un mundo de sabores en tu puerta"
+      </p>
+      <button onclick="location.href='soporte_foodly.html'">Soporte Técnico</button>
+    </div>
+    <img src="cod.png" alt="Código QR" class="qr">
+  </div>
+</footer>
+
+</body>
+</html>
+

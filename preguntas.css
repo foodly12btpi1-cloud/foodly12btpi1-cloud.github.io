@@ -1,0 +1,370 @@
+/* ESTILOS GENERALES */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff8f4;
+    font-size: 20px;
+}
+
+/* TÍTULOS CENTRADOS Y EN ROSA */
+h1, h2,  {
+  text-align: center;
+  color: #16A085 /* Rosa suave */
+a  font-size: 2em;  /* Tamaño grande. Puedes ajustar si es necesario */
+  margin-bottom: 20px;
+}
+
+/* Centrar los títulos */
+h1, h2, h3, h4, h5, h6 {
+  color: #16A085; /* Rosa */
+  text-align: center;
+}
+
+/* Justificar el texto en el cuerpo */
+body {
+  text-align: justify; /* Justificado para el contenido */
+  margin: 0;
+  padding: 0;
+  font-family: 'Century Gothic', sans-serif;
+}
+
+/* Justificar el texto de los párrafos */
+p {
+  text-align: justify;
+  line-height: 1.6; /* Para un mejor espaciado entre las líneas */
+  margin-bottom: 20px;
+}
+
+/* Asegurarse de que las imágenes no afecten el texto */
+img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%; /* Para que se ajusten bien */
+}
+.contenedor-video {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+
+video {
+  width: 100%;
+  max-height: 450px;
+  border-radius: 10px;
+}
+/* BANNER ENCABEZADO */
+.banner {
+  background-image: url('banner.png'); /* Puedes cambiar esta imagen */
+  background-size: cover;
+  background-position: center;
+  height: 450px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-shadow: 1px 1px 3px #000;
+  text-align: center;
+}
+
+/* MENÚ NAV */
+
+.menu {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  position: relative;
+}
+
+.menu > li > a {
+  display: block;
+  padding: 15px 20px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  font-size: 24px; /* Aquí aumentas el tamaño de la letra */
+}
+
+.menu > li:hover {
+  background-color: #f39c12;
+}
+
+
+/* SUBMENÚ */
+.submenu {
+  display: none;
+  position: absolute;
+  background-color: #f39c12;
+  min-width: 200px;
+  list-style: none;
+  padding: 0;
+  z-index: 1;
+  border-radius: 0 0 8px 8px;
+}
+
+.submenu li a {
+  display: block;
+  padding: 12px 15px;
+  color: #444;
+  text-decoration: none;
+}
+
+.submenu li a:hover {
+  background-color: #f39c12;
+}
+
+.menu li:hover .submenu {
+  display: block;
+}
+
+/* CONTENIDO PRINCIPAL */
+.container {
+  padding: 50px;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.quote {
+  font-style: italic;
+  color: #777;
+  margin-top: 40px;
+}
+
+footer {
+  background-color: #e74c12;
+  color: white;
+  padding: 15px 20px;
+  margin-top: 50px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between; /* texto a un lado, QR al otro */
+  align-items: center;
+  max-width: 900px;
+  margin: auto;
+}
+
+.footer-text {
+  text-align: left;
+}
+
+.footer-text p {
+  margin: 0 0 10px 0;
+}
+
+.qr {
+  width: 120px;  /* tamaño suficiente para escanear */
+  height: auto;
+  border-radius: 8px; /* opcional, por estética */
+}
+
+footer button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #16A085;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+footer button:hover {
+  background-color: #0056b3;
+}
+
+*{
+	margin: 0;
+	padding: 0;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+body{
+	font-family: 'Century Gothic';
+}
+
+a{
+	text-decoration: none;
+}
+
+ul{
+	list-style: none;
+}
+
+img{
+	max-width: 100%;
+}
+
+/*==========================================*/
+
+.title{
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.title h1{
+	color: #fff;
+	font-size: 34px;
+	font-weight: 200;
+	text-align: center;
+}
+
+.navegacion{
+	width: 100%;
+	background: #e74c12;
+
+	display: flex;
+	justify-content: center;
+}
+
+.menu{
+	width: 1000px;
+	display: flex;
+	flex-wrap: wrap;
+	height: 90px;
+}
+
+.menu li{
+	flex-basis: 0;
+	flex-grow: 1;
+	border-right: 1px solid #f39c12;
+	position: relative;
+}
+
+.menu .first-item{
+	border-left: 1px solid #f39c12;
+}
+
+.menu li a{
+	display: flex;
+	flex-direction: column;
+	font-size: 18px;
+}
+
+.menu .imagen{
+	position: absolute;
+	bottom: 0;
+	right: 30px;
+	width: 0%;
+	z-index: 20;
+
+	-webkit-transition: all 300ms cubic-bezier(0.445, 0.050, 0.550, 0.950); 
+   -moz-transition: all 300ms cubic-bezier(0.445, 0.050, 0.550, 0.950); 
+     -o-transition: all 300ms cubic-bezier(0.445, 0.050, 0.550, 0.950); 
+        transition: all 300ms cubic-bezier(0.445, 0.050, 0.550, 0.950); /* easeInOutSine */
+
+-webkit-transition-timing-function: cubic-bezier(0.445, 0.050, 0.550, 0.950); 
+   -moz-transition-timing-function: cubic-bezier(0.445, 0.050, 0.550, 0.950); 
+     -o-transition-timing-function: cubic-bezier(0.445, 0.050, 0.550, 0.950); 
+        transition-timing-function: cubic-bezier(0.445, 0.050, 0.550, 0.950); /* easeInOutSine */
+
+    -webkit-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.51);
+-moz-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.51);
+box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.51);
+}
+
+.menu li a .text-item{
+	width: 100%;
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	color: #fff;
+	top: 0%;
+	position: absolute;
+	z-index: 10;
+
+	-webkit-transition: all 500ms cubic-bezier(0.175, 0.885, 0.320, 1); /* older webkit */
+-webkit-transition: all 500ms cubic-bezier(0.175, 0.885, 0.320, 1.275); 
+   -moz-transition: all 500ms cubic-bezier(0.175, 0.885, 0.320, 1.275); 
+     -o-transition: all 500ms cubic-bezier(0.175, 0.885, 0.320, 1.275); 
+        transition: all 500ms cubic-bezier(0.175, 0.885, 0.320, 1.275); /* easeOutBack */
+
+-webkit-transition-timing-function: cubic-bezier(0.175, 0.885, 0.320, 1); /* older webkit */
+-webkit-transition-timing-function: cubic-bezier(0.175, 0.885, 0.320, 1.275); 
+   -moz-transition-timing-function: cubic-bezier(0.175, 0.885, 0.320, 1.275); 
+     -o-transition-timing-function: cubic-bezier(0.175, 0.885, 0.320, 1.275); 
+        transition-timing-function: cubic-bezier(0.175, 0.885, 0.320, 1.275); /* easeOutBack */
+}
+
+.menu li a .down-item{
+	position: absolute;
+	top: 0%;
+	width: 100%;
+	height: 100%;
+	background: #e74c12;
+
+	-webkit-transition: all 200ms cubic-bezier(0.215, 0.610, 0.355, 1.000); 
+   -moz-transition: all 200ms cubic-bezier(0.215, 0.610, 0.355, 1.000); 
+     -o-transition: all 200ms cubic-bezier(0.215, 0.610, 0.355, 1.000); 
+        transition: all 200ms cubic-bezier(0.215, 0.610, 0.355, 1.000); /* easeOutCubic */
+
+-webkit-transition-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000); 
+   -moz-transition-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000); 
+     -o-transition-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000); 
+        transition-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000); /* easeOutCubic */
+}
+
+.menu li:hover .down-item, .menu li:hover .text-item{
+	top: 100%;
+	height: 115%;
+}
+
+.menu li:hover .imagen{
+	width: 100%;
+	right: 0px;
+}
+
+/* Slider */
+.slider { 
+    width: 100%;
+    height: 300px; /* Ajusta la altura según lo que necesites, por ejemplo, 300px */
+    margin: auto;
+    overflow: hidden; /* Oculta lo que está fuera del área visible */
+}
+
+/* Lista de imágenes en el slider */
+.slider ul {
+    display: flex;
+    padding: 0;
+    width: 150%; /* Cuatro veces el ancho de una imagen, ya que habrá 4 imágenes visibles */
+    animation: cambio 15s infinite linear; /* Desplazamiento más lento, 40 segundos */
+    animation-timing-function: linear;
+}
+
+/* Cada imagen ocupará un 25% del ancho del contenedor (100% dividido por 4) */
+.slider li {
+    width: 55%; /* Mostrar 4 imágenes al mismo tiempo */
+    list-style: none;
+}
+
+/* Las imágenes se ajustan para que no se deformen */
+.slider img {
+    width: 100%; /* Cada imagen ocupará todo su contenedor (25% del ancho del slider) */
+    height: 100%; /* Ajusta la altura de las imágenes al 100% de la altura del slider */
+    object-fit: cover; /* Asegura que la imagen cubra completamente su espacio sin deformarse */
+    display: block;
+    margin: auto;
+}
+
+/* Animación para mover las imágenes */
+@keyframes cambio {
+    0% {transform: translateX(0);}
+    100% {transform: translateX(-100%);}
+    /* Desplaza todo el conjunto de imágenes hacia la izquierda */
+}

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menú - FOODLY</title>
+    <link rel="stylesheet" href="menu.css">
+  <style>
+    /* ESTILOS GENERALES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Century Gothic', sans-serif;
+      background-color: #fff8f4;
+      font-size: 20px;
+    }
+
+    h1, h2, h3 {
+      text-align: center;
+      color: #16A085;
+      margin-bottom: 20px;
+    }
+
+    /* BANNER ENCABEZADO */
+    .banner {
+      background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 450px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+      text-align: center;
+    }
+
+    .banner h1 {
+      margin: 0;
+      font-size: 48px;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+    }
+
+    .banner p {
+      font-size: 24px;
+      margin-top: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    }
+
+    /* MENÚ NAV */
+    .navegacion {
+      width: 100%;
+      background: #e74c12;
+      display: flex;
+      justify-content: center;
+    }
+
+    .menu {
+      width: 1000px;
+      display: flex;
+      flex-wrap: wrap;
+      height: 90px;
+      list-style: none;
+    }
+
+    .menu li {
+      flex-basis: 0;
+      flex-grow: 1;
+      border-right: 1px solid #f39c12;
+      position: relative;
+    }
+
+    .menu .first-item {
+      border-left: 1px solid #f39c12;
+    }
+
+    .menu li a {
+      display: flex;
+      flex-direction: column;
+      font-size: 18px;
+      text-decoration: none;
+      height: 100%;
+    }
+
+    .menu li a .text-item {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      position: absolute;
+      z-index: 10;
+      transition: all 500ms cubic-bezier(0.175, 0.885, 0.320, 1.275);
+    }
+
+    .menu li a .down-item {
+      position: absolute;
+      top: 0%;
+      width: 100%;
+      height: 100%;
+      background: #e74c12;
+      transition: all 200ms cubic-bezier(0.215, 0.610, 0.355, 1.000);
+    }
+
+    .menu li:hover .down-item,
+    .menu li:hover .text-item {
+      top: 100%;
+      height: 115%;
+    }
+
+    /* HORARIOS */
+    .horarios {
+      background: linear-gradient(135deg, #16A085, #1ABC9C);
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .menu-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .menu-section {
+      margin-bottom: 50px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-section:hover {
+      transform: translateY(-5px);
+    }
+
+    .section-header {
+      background: linear-gradient(135deg, #e74c12, #f39c12);
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      font-size: 32px;
+      margin: 0;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+      padding: 30px;
+    }
+
+    .menu-item {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      padding: 25px;
+      border-left: 5px solid #e74c12;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      border-left: 5px solid #16A085;
+    }
+
+    .item-info {
+      padding: 0;
+    }
+
+    .item-name {
+      font-size: 22px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 8px;
+    }
+
+    .item-price {
+      font-size: 24px;
+      color: #e74c12;
+      font-weight: bold;
+      text-align: right;
+      margin-bottom: 15px;
+    }
+
+    .item-description {
+      color: #7f8c8d;
+      font-size: 16px;
+      margin: 10px 0;
+      line-height: 1.4;
+    }
+
+    /* BOTÓN PEDIR WHATSAPP */
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      margin-top: 15px;
+    }
+
+    .whatsapp-btn:hover {
+      background: linear-gradient(135deg, #128C7E, #075E54);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+    }
+
+    .whatsapp-btn::before {
+      content: "📱";
+      font-size: 18px;
+    }
+
+    /* ESPECIALES */
+    .especiales {
+      background: linear-gradient(135deg, #8e44ad, #9b59b6);
+    }
+
+    .bebidas {
+      background: linear-gradient(135deg, #3498db, #5dade2);
+    }
+
+    .postres {
+      background: linear-gradient(135deg, #f39c12, #f7dc6f);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #e74c12;
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 50px;
+      font-size: 16px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .menu {
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+      }
+
+      .menu li {
+        border-right: none;
+        border-bottom: 1px solid #f39c12;
+        height: 60px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .banner h1 {
+        font-size: 36px;
+      }
+
+      .banner p {
+        font-size: 18px;
+      }
+    }
+
+    /* ANIMACIÓN DE ENTRADA */
+    .menu-section {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .menu-section:nth-child(1) { animation-delay: 0.1s; }
+    .menu-section:nth-child(2) { animation-delay: 0.2s; }
+    .menu-section:nth-child(3) { animation-delay: 0.3s; }
+    .menu-section:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* MENSAJE DE CONFIRMACIÓN */
+    .confirmation-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 1000;
+      display: none;
+      text-align: center;
+      min-width: 300px;
+    }
+
+    .confirmation-popup h3 {
+      color: #25D366;
+      margin-bottom: 15px;
+    }
+
+    .confirmation-popup p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- OVERLAY PARA POPUP -->
+  <div class="overlay" id="overlay"></div>
+  
+  <!-- POPUP DE CONFIRMACIÓN -->
+  <div class="confirmation-popup" id="confirmationPopup">
+    <h3>¡Pedido enviado!</h3>
+    <p>Tu pedido ha sido enviado por WhatsApp. Te contactaremos pronto.</p>
+    <button class="whatsapp-btn" onclick="closePopup()">Cerrar</button>
+  </div>
+
+  <!-- BANNER -->
+  <div class="banner">
+  </div>
+
+  <!-- MENÚ NAVEGACIÓN -->
+<nav class="navegacion">
+		<ul class="menu">
+
+			<li class="first-item">
+				<a href="inicio.html">
+					<img src="inicio.png" alt="" class="imagen">
+					<span class="text-item">Inicio</span>
+					<span class="down-item"></span>
+                    
+				</a>
+			</li>
+
+			<li>
+				<a href="menu.html">
+					<img src="menu.png" alt="" class="imagen">
+					<span class="text-item">El menu</span>
+					<span class="down-item"></span>
+				</a>
+			</li>
+
+			<li>
+				<a href="quienes.html">
+					<img src="quienes.png" alt="" class="imagen">
+					<span class="text-item">Quienes somos</span>
+					<span class="down-item"></span>
+				</a>
+			</li>
+
+			<li>
+				<a href="afiliate.html">
+					<img src="afiliate.png" alt="" class="imagen">
+					<span class="text-item">Afiliate</span>
+					<span class="down-item"></span>
+				</a>
+            </li>
+            <li>
+				<a href="preguntas.html">
+					<img src="preguntas.png" alt="" class="imagen">
+					<span class="text-item">Preguntas frecuentes</span>
+					<span class="down-item"></span>
+				</a>
+            </li>
+            <li>
+				<a href="contacto.html">
+					<img src="contacto.png" alt="" class="imagen">
+					<span class="text-item">Contacto</span>
+					<span class="down-item"></span>
+				</a>
+            </li>
+        </ul>
+	</nav>
+
+  <!-- HORARIOS -->
+  <div class="horarios">
+    🕐 HORARIOS: Todos los días de 7:00 AM a 7:00 PM
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="menu-container">
+    
+    <!-- COMIDA TÍPICA -->
+    <div class="menu-section">
+      <div class="section-header">
+        <h2>🌮 Comida Típica Hondureña</h2>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🫓 Baleadas Sencillas</div>
+            <div class="item-description">Tortillas de harina con frijoles, queso y crema</div>
+            <div class="item-price">L. 30</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Baleadas Sencillas', 30, 'Tortillas de harina con frijoles, queso y crema')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🍳 Baleadas con Huevo</div>
+            <div class="item-description">Baleadas tradicionales con huevo revuelto</div>
+            <div class="item-price">L. 40</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Baleadas con Huevo', 40, 'Baleadas tradicionales con huevo revuelto')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🧀 Tortillas con Quesillo</div>
+            <div class="item-description">Tortillas calientes con quesillo fresco</div>
+            <div class="item-price">L. 30</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Tortillas con Quesillo', 30, 'Tortillas calientes con quesillo fresco')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🌶️ Enchiladas</div>
+            <div class="item-description">Tortillas fritas con salsa de tomate</div>
+            <div class="item-price">L. 20</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Enchiladas', 20, 'Tortillas fritas con salsa de tomate')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🥙 Catrachitas</div>
+            <div class="item-description">Tostadas típicas hondureñas</div>
+            <div class="item-price">L. 20</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Catrachitas', 20, 'Tostadas típicas hondureñas')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🫔 Pupusas</div>
+            <div class="item-description">Tortillas gruesas rellenas de queso y chicharrón</div>
+            <div class="item-price">L. 40</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Pupusas', 40, 'Tortillas gruesas rellenas de queso y chicharrón')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMIDA INTERNACIONAL -->
+    <div class="menu-section">
+      <div class="section-header">
+        <h2>🌯 Comida Internacional</h2>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🌮 Tacos</div>
+            <div class="item-description">Tacos mexicanos con carne, pollo o vegetales</div>
+            <div class="item-price">L. 50</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Tacos', 50, 'Tacos mexicanos con carne, pollo o vegetales')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🫔 Gringas (Por pedido)</div>
+            <div class="item-description">Tortilla de harina con queso y carne al pastor</div>
+            <div class="item-price">L. 50</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Gringas (Por pedido)', 50, 'Tortilla de harina con queso y carne al pastor')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🍕 Pizza Personal (Por encargo)</div>
+            <div class="item-description">Pizza de 8 pedazos con ingredientes frescos</div>
+            <div class="item-price">L. 180</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Pizza Personal (Por encargo)', 180, 'Pizza de 8 pedazos con ingredientes frescos')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🍕 Pizza Familiar (Por encargo)</div>
+            <div class="item-description">Pizza grande de 12 pedazos</div>
+            <div class="item-price">L. 250</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Pizza Familiar (Por encargo)', 250, 'Pizza grande de 12 pedazos')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLATOS FUERTES -->
+    <div class="menu-section">
+      <div class="section-header">
+        <h2>🍗 Platos Fuertes</h2>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🍽️ Almuerzo del Día</div>
+            <div class="item-description">Plato completo con sopa, arroz, frijoles y carne</div>
+            <div class="item-price">L. 70</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Almuerzo del Día', 70, 'Plato completo con sopa, arroz, frijoles y carne')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🍗 Pollo con Tajadas (Por pedido)</div>
+            <div class="item-description">Pollo frito con tajadas de plátano verde</div>
+            <div class="item-price">L. 80</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Pollo con Tajadas (Por pedido)', 80, 'Pollo frito con tajadas de plátano verde')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POSTRES Y BEBIDAS -->
+    <div class="menu-section">
+      <div class="section-header postres">
+        <h2>🍩 Postres y Bebidas</h2>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🍩 Donas Rellenas (Martes)</div>
+            <div class="item-description">Donas especiales disponibles solo los martes</div>
+            <div class="item-price">10 por L. 15</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Donas Rellenas (Martes)', 15, 'Donas especiales disponibles solo los martes - 10 unidades')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <div class="item-name">🧃 Fresco Natural</div>
+            <div class="item-description">Bebidas naturales de frutas frescas</div>
+            <div class="item-price">L. 10</div>
+            <button class="whatsapp-btn" onclick="ordenarWhatsApp('Fresco Natural', 10, 'Bebidas naturales de frutas frescas')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-text">
+      <p>
+        &copy; Foodly creado por los estudiantes de duodécimo grado sección "1" promo 2025<br>
+        "Un mundo de sabores en tu puerta"
+      </p>
+      <button onclick="location.href='soporte_foodly.html'">Soporte Técnico</button>
+    </div>
+    <img src="cod.png" alt="Código QR" class="qr">
+  </div>
+</footer>
+
+  <script>
+    // Función para enviar pedido por WhatsApp
+    function ordenarWhatsApp(nombre, precio, descripcion) {
+      const numeroWhatsApp = "50488871638"; // Tu número sin espacios ni guiones
+      const mensaje = `¡Hola! Me gustaría hacer un pedido de FOODLY:
+
+
+
+🍽️ *${nombre}*
+📝 ${descripcion}
+💰 Precio: L. ${precio}
+
+Por favor, confirmen disponibilidad y tiempo de entrega.
+¡Gracias!`;
+
+      const mensajeCodificado = encodeURIComponent(mensaje);
+      const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${mensajeCodificado}`;
+      
+      // Abrir WhatsApp en nueva ventana
+      window.open(urlWhatsApp, '_blank');
+      
+      // Mostrar popup de confirmación
+      showConfirmation();
+    }
+
+    // Función para mostrar popup de confirmación
+    function showConfirmation() {
+      document.getElementById('overlay').style.display = 'block';
+      document.getElementById('confirmationPopup').style.display = 'block';
+      
+      // Auto cerrar después de 3 segundos
+      setTimeout(() => {
+        closePopup();
+      }, 3000);
+    }
+
+    // Función para cerrar popup
+    function closePopup() {
+      document.getElementById('overlay').style.display = 'none';
+      document.getElementById('confirmationPopup').style.display = 'none';
+    }
+
+    // Cerrar popup al hacer click en overlay
+    document.getElementById('overlay').addEventListener('click', closePopup);
+
+    // Efecto de hover mejorado para los elementos del menú
+    document.querySelectorAll('.menu-item').forEach(item => {
+      item.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-10px) scale(1.02)';
+        this.style.boxShadow = '0 20px 40px rgba(0,0,0,0.3)';
+      });
+      
+      item.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+        this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+      });
+    });
+
+    // Animación de scroll suave
+    document.querySelectorAll('.menu li a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        if (this.getAttribute('href').startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }
+      });
+    });
+
+    // Efecto de aparición gradual al hacer scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.menu-item').forEach(item => {
+      observer.observe(item);
+    });
+  </script>
+
+</body>
+</html>

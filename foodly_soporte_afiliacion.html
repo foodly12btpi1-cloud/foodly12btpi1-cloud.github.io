@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodly - Soporte Técnico de Afiliación</title>
+    <link rel="stylesheet" href="contacto.css">
+    <style>
+        /* ESTILOS GENERALES */
+        body {
+            margin: 0;
+            font-family: 'Century Gothic', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fff8f4 0%, #f0f8ff 100%);
+            font-size: 16px;
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            text-align: center;
+            color: #16A085;
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 2.5em; }
+        h2 { font-size: 2em; }
+        h3 { font-size: 1.5em; }
+
+        p { text-align: justify; margin-bottom: 15px; }
+
+        /* BANNER ENCABEZADO CON ANIMACIÓN */
+        .banner {
+            background: linear-gradient(135deg, #16A085, #e74c12, #f39c12);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            height: 350px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300"><path d="M0,100 C150,200 350,0 500,100 C650,200 850,0 1000,100 L1000,00 L0,0 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .banner h1 {
+            color: white;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .banner p {
+            font-size: 1.3em;
+            text-align: center;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideInDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* MENÚ NAV MEJORADO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        .navegacion {
+            width: 100%;
+            background: linear-gradient(45deg, #e74c12, #f39c12);
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .menu {
+            width: 1000px;
+            display: flex;
+            flex-wrap: wrap;
+            height: 90px;
+        }
+
+        .menu li {
+            flex-basis: 0;
+            flex-grow: 1;
+            border-right: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+        }
+
+        .menu .first-item { border-left: 1px solid rgba(255,255,255,0.3); }
+
+        .menu li a {
+            display: flex;
+            flex-direction: column;
+            font-size: 18px;
+        }
+
+        .menu li a .text-item {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            top: 0%;
+            position: absolute;
+            z-index: 10;
+            transition: all 500ms cubic-bezier(0.175, 0.885, 0.320, 1.275);
+        }
+
+        .menu li a .down-item {
+            position: absolute;
+            top: 0%;
+            width: 100%;
+            height: 100%;
+            background: #16A085;
+            transition: all 200ms cubic-bezier(0.215, 0.610, 0.355, 1.000);
+        }
+
+        .menu li:hover .down-item, .menu li:hover .text-item {
+            top: 100%;
+            height: 115%;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .container {
+            padding: 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* SECCIONES DE SOPORTE MEJORADAS */
+        .support-section {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin: 30px 0;
+            border-left: 5px solid #16A085;
+            border-top: 2px solid rgba(22,160,133,0.3);
+            transition: all 0.3s ease;
+            animation: slideInCard 0.8s ease-out;
+        }
+
+        .support-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        @keyframes slideInCard {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .support-section h3 {
+            color: #16A085;
+            text-align: left;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        /* FAQ SECTION MEJORADO */
+        .faq-item {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .faq-question {
+            background: linear-gradient(135deg, #16A085, #138d75);
+            color: white;
+            padding: 18px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover { 
+            background: linear-gradient(135deg, #138d75, #117a65);
+        }
+
+        .faq-answer {
+            padding: 25px;
+            display: none;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-top: 1px solid #e9ecef;
+            animation: slideDown 0.3s ease;
+        }
+
+        .faq-answer.active { display: block; }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .faq-toggle {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active .faq-toggle { transform: rotate(180deg); }
+
+        /* CAJAS DE INFORMACIÓN MEJORADAS */
+        .info-box {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid #f39c12;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(243,156,18,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(243,156,18,0.1), transparent);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+
+        .info-box h4 {
+            color: #856404;
+            margin-bottom: 15px;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-box p, .info-box ul {
+            color: #856404;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #d4edda, #a8e6a3);
+            border: 2px solid #28a745;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(40,167,69,0.2);
+        }
+
+        .success-box h4 {
+            color: #155724;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .success-box p {
+            color: #155724;
+            margin-bottom: 8px;
+        }
+
+        .alert-box {
+            background: linear-gradient(135deg, #f8d7da, #f5b7b1);
+            border: 2px solid #dc3545;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(220,53,69,0.2);
+            animation: pulseAlert 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseAlert {
+            0%, 100% { box-shadow: 0 8px 20px rgba(220,53,69,0.2); }
+            50% { box-shadow: 0 12px 30px rgba(220,53,69,0.3); }
+        }
+
+        .alert-box h4 {
+            color: #721c24;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .alert-box p {
+            color: #721c24;
+            margin-bottom: 8px;
+        }
+
+        /* BOTONES DE CONTACTO MEJORADOS */
+        .contact-buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            min-width: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .contact-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-email {
+            background: linear-gradient(135deg, #e74c12, #d35400);
+            color: white;
+            box-shadow: 0 8px 25px rgba(231,76,18,0.3);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            box-shadow: 0 8px 25px rgba(37,211,102,0.3);
+        }
+
+        .btn-phone {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,123,255,0.3);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        /* FORMULARIO DE CONTACTO RÁPIDO */
+        .quick-contact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            color: white;
+        }
+
+        .quick-contact h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            background: rgba(255,255,255,0.9);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+            transform: scale(1.02);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #16A085, #138d75);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(22,160,133,0.3);
+        }
+
+        /* LISTAS MEJORADAS */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            padding: 12px 0;
+            position: relative;
+            padding-left: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .checklist li:hover {
+            background: rgba(22,160,133,0.1);
+            border-radius: 8px;
+            padding-left: 45px;
+        }
+
+        .checklist li::before {
+            content: "✅";
+            position: absolute;
+            left: 10px;
+            top: 12px;
+            font-size: 18px;
+        }
+
+        .warning-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .warning-list li {
+            padding: 12px 0;
+            position: relative;
+            padding-left: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .warning-list li:hover {
+            background: rgba(220,53,69,0.1);
+            border-radius: 8px;
+            padding-left: 45px;
+        }
+
+        .warning-list li::before {
+            content: "⚠️";
+            position: absolute;
+            left: 10px;
+            top: 12px;
+            font-size: 18px;
+        }
+
+        /* TABS MEJORADOS */
+        .tabs {
+            display: flex;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px 15px 0 0;
+            overflow: hidden;
+            margin-bottom: 0;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 18px 25px;
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+            color: white;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: #16A085;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .tab:hover { 
+            background: linear-gradient(135deg, #5a6268, #495057);
+        }
+
+        .tab.active { 
+            background: linear-gradient(135deg, #16A085, #138d75);
+        }
+
+        .tab.active::before {
+            width: 100%;
+        }
+
+        .tab-content {
+            display: none;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            padding: 35px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active { 
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* BOTÓN FLOTANTE DE AYUDA */
+        .help-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #16A085, #138d75);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(22,160,133,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+
+        .help-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(22,160,133,0.4);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* RESPONSIVE MEJORADO */
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .menu {
+                width: 100%;
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .banner h1 { font-size: 2em; }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .support-section {
+                padding: 20px;
+                margin: 15px 0;
+            }
+
+            .help-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+
+        /* FOOTER MEJORADO */
+        footer {
+            background: linear-gradient(135deg, #e74c12, #d35400);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
+        }
+
+        .footer-btn {
+            background: linear-gradient(135deg, #16A085, #138d75);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .footer-btn:hover {
+            background: linear-gradient(135deg, #138d75, #117a65);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(22,160,133,0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner Principal -->
+    <div class="banner">
+        <h1>🛠️ Soporte Técnico</h1>
+        <p>Guía completa para afiliarse a Foodly - ¡Tu éxito es nuestro éxito!</p>
+    </div>
+
+    <!-- Menú de Navegación -->
+    <nav class="navegacion">
+        <ul class="menu">
+            <li class="first-item">
+                <a href="afiliate.html">
+                    <img src="volver.png" alt="" class="imagen">
+                    <div class="text-item">← Volver</div>
+                    <div class="down-item"></div>
+                </a>
+            </li>
+            <li>
+                <a href="#faq">
+                     <img src="pregunta.png" alt="" class="imagen">
+                    <div class="text-item">❓ FAQ</div>
+                    <div class="down-item"></div>
+                </a>
+            </li>
+            <li>
+                <a href="#requisitos">
+                     <img src="requisito.png" alt="" class="imagen">
+                    <div class="text-item">📋 Requisitos</div>
+                    <div class="down-item"></div>
+                </a>
+            </li>
+            <li>
+                <a href="#proceso">
+                     <img src="proceso.png" alt="" class="imagen">
+                    <div class="text-item">🔄 Proceso</div>
+                    <div class="down-item"></div>
+                </a>
+            </li>
+            <li>
+                <a href="#contacto">
+                     <img src="contacto.png" alt="" class="imagen">
+                    <div class="text-item">📞 Contacto</div>
+                    <div class="down-item"></div>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+        
+        <!-- Información General -->
+        <div class="support-section">
+            <h2>🎯 Información General de Afiliación</h2>
+            <div class="success-box">
+                <h4>¡Bienvenido al proceso de afiliación de Foodly!</h4>
+                <p>Este soporte técnico te ayudará a completar exitosamente tu registro, ya sea como <strong>Restaurante</strong> o como <strong>Repartidor</strong>. Nuestro sistema está diseñado para hacer todo más fácil y rápido.</p>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('restaurante')">🏪 Restaurantes</div>
+                <div class="tab" onclick="showTab('repartidor')">🏍️ Repartidores</div>
+            </div>
+
+            <!-- Tab Restaurantes -->
+            <div id="restaurante-tab" class="tab-content active">
+                <h3>Registro para Restaurantes y Comedores</h3>
+                <div class="info-box">
+                    <h4>💰 Costos y Beneficios:</h4>
+                    <ul class="checklist">
+                        <li><strong>3 meses GRATIS</strong> - Sin ningún costo inicial</li>
+                        <li><strong>L.1,400/mes</strong> - Tarifa básica a partir del 4º mes</li>
+                        <li><strong>+L.1,400/mes (Opcional)</strong> - Publicidad premium</li>
+                        <li><strong>Comisión del 10%</strong> sobre cada venta</li>
+                        <li><strong>Soporte técnico 24/7</strong> durante los primeros 3 meses</li>
+                        <li><strong>Capacitación gratuita</strong> para usar la plataforma</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab Repartidores -->
+            <div id="repartidor-tab" class="tab-content">
+                <h3>Registro para Repartidores</h3>
+                <div class="info-box">
+                    <h4>💰 Costos y Beneficios:</h4>
+                    <ul class="checklist">
+                        <li><strong>3 meses GRATIS</strong> - Sin ningún costo inicial</li>
+                        <li><strong>L.1,400/mes</strong> - Tarifa única a partir del 4º mes</li>
+                        <li><strong>Ganancias por entrega</strong> - Comisiones competitivas</li>
+                        <li><strong>Horarios flexibles</strong> - Tú decides cuándo trabajar</li>
+                        <li><strong>Capacitación completa</strong> sobre la app y rutas</li>
+                        <li><strong>Soporte en tiempo real</strong> durante las entregas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contacto Rápido -->
+        <div class="support-section">
+            <div class="quick-contact">
+                <h3>📧 Contacto Rápido - Envío Directo</h3>
+                <p>¿Tienes una consulta específica? Completa este formulario y se enviará directamente a nuestro equipo.</p>
+                
+                <form id="quickContactForm">
+                    <div class="form-group">
+                        <label for="contactType">Tipo de Consulta:</label>
+                        <select id="contactType" required>
+                            <option value="">Selecciona tu consulta</option>
+                            <option value="Afiliación Restaurante">Afiliación como Restaurante</option>
+                            <option value="Afiliación Repartidor">Afiliación como Repartidor</option>
+                            <option value="Problemas Técnicos">Problemas Técnicos</option>
+                            <option value="Información de Precios">Información de Precios</option>
+                            <option value="Proceso de Verificación">Proceso de Verificación</option>
+                            <option value="Soporte General">Soporte General</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userName">Tu Nombre Completo:</label>
+                        <input type="text" id="userName" required placeholder="Ej: Juan Pérez">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userPhone">Teléfono de Contacto:</label>
+                        <input type="tel" id="userPhone" required placeholder="Ej: +504 9876-5432">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userEmail">Tu Correo Electrónico (opcional):</label>
+                        <input type="email" id="userEmail" placeholder="tu.email@gmail.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userMessage">Describe tu consulta:</label>
+                        <textarea id="userMessage" required rows="4" placeholder="Explica detalladamente tu consulta o problema..."></textarea>
+                    </div>
+
+                    <button type="button" class="send-btn" onclick="sendQuickContact()">
+                        📧 Enviar Consulta Ahora
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div id="faq" class="support-section">
+            <h2>❓ Preguntas Frecuentes</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    ¿Cómo funciona el proceso de registro?
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Proceso paso a paso:</strong></p>
+                    <ol>
+                        <li>Completa el formulario en línea con toda tu información</li>
+                        <li>Adjunta los documentos requeridos (fotos, licencias, etc.)</li>
+                        <li>El sistema enviará automáticamente tu información por correo</li>
+                        <li>Nuestro equipo verificará tus datos (24-48 horas)</li>
+                        <li>Te contactaremos para confirmar tu registro</li>
+                        <li>Recibirás capacitación sobre el uso de la plataforma</li>
+                        <li>¡Comienza a operar con Foodly!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    ¿Por qué los primeros 3 meses son gratis?
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Queremos que pruebes nuestro servicio sin riesgo. Durante estos 3 meses podrás:</p>
+                    <ul>
+                        <li>Familiarizarte con la plataforma</li>
+                        <li>Generar tus primeras ventas/ingresos</li>
+                        <li>Ver el crecimiento real de tu negocio</li>
+                        <li>Decidir si deseas continuar con el servicio</li>
+                        <li>Recibir soporte técnico completo y gratuito</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    ¿Qué pasa si mi correo no se envía automáticamente?
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Si tienes problemas con el envío automático:</strong></p>
+                    <ul class="warning-list">
+                        <li>Verifica que tengas un cliente de correo configurado</li>
+                        <li>Copia manualmente la información generada</li>
+                        <li>Envía un correo a: <strong>foodly12btpi1@gmail.com</strong></li>
+                        <li>Asegúrate de incluir todos los datos del formulario</li>
+                        <li>Adjunta las fotos/documentos requeridos</li>
+                        <li>Usa el formulario de contacto rápido de esta página</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    ¿Cuánto tiempo toma la verificación?
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Tiempos de verificación:</strong></p>
+                    <ul>
+                        <li><strong>24-48 horas:</strong> Tiempo promedio de revisión</li>
+                        <li><strong>1-3 días:</strong> Si necesitamos información adicional</li>
+                        <li><strong>5-7 días:</strong> En casos que requieren verificación especial</li>
+                        <li><strong>Inmediato:</strong> Confirmación de recepción de documentos</li>
+                    </ul>
+                    <p>Te contactaremos por teléfono o correo durante este proceso para mantenerte informado.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    ¿Vale la pena la publicidad premium para restaurantes?
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Beneficios de la publicidad premium (+L.1,400/mes):</strong></p>
+                    <ul class="checklist">
+                        <li>Tu restaurante aparece PRIMERO en las búsquedas</li>
+                        <li>Etiqueta "RECOMENDADO" destacada</li>
+                        <li>Colores especiales en la app</li>
+                        <li>Promociones destacadas</li>
+                        <li>Mayor visibilidad = Más pedidos (hasta 300% más)</li>
+                        <li>Estadísticas detalladas de ventas</li>
+                        <li>Notificaciones push prioritarias</li>
+                    </ul>
+                    <p><strong>Recomendación:</strong> Prueba primero los 3 meses básicos, luego decide si necesitas el impulso extra.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    ¿Qué soporte recibo después de afiliarme?
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Soporte continuo que recibirás:</strong></p>
+                    <ul class="checklist">
+                        <li>Capacitación completa sobre la plataforma</li>
+                        <li>Soporte técnico 24/7 durante los primeros 3 meses</li>
+                        <li>Actualizaciones automáticas de la app</li>
+                        <li>Asesoramiento para optimizar tus ventas</li>
+                        <li>Resolución rápida de problemas técnicos</li>
+                        <li>Reportes detallados de rendimiento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Requisitos Section -->
+        <div id="requisitos" class="support-section">
+            <h2>📋 Requisitos Detallados</h2>
+            
+            <div class="tabs">
+                <div class="tab active" onclick="showReqTab('rest-req')">🏪 Para Restaurantes</div>
+                <div class="tab" onclick="showReqTab('rep-req')">🏍️ Para Repartidores</div>
+            </div>
+
+            <!-- Requisitos Restaurantes -->
+            <div id="rest-req-tab" class="tab-content active">
+                <h3>Requisitos para Restaurantes y Comedores</h3>
+                
+                <h4>📄 Documentación Obligatoria:</h4>
+                <ul class="checklist">
+                    <li>Información básica del restaurante (nombre, dirección completa, teléfono)</li>
+                    <li>Datos completos del propietario (nombre, DNI, contacto)</li>
+                    <li>Información bancaria para pagos automáticos (número de cuenta)</li>
+                    <li>Menú completo con mínimo 5 platillos (nombre, precio, descripción detallada)</li>
+                    <li>Fotos de CADA platillo del menú (alta resolución)</li>
+                    <li>Historia del restaurante/comedor (breve descripción)</li>
+                    <li>Horarios de atención detallados (días y horas específicas)</li>
+                    <li>Información sobre zona de entrega (radio de cobertura)</li>
+                </ul>
+
+                <div class="alert-box">
+                    <h4>⚠️ Información Importante:</h4>
+                    <ul class="warning-list">
+                        <li>TODOS los campos son obligatorios</li>
+                        <li>Las fotos deben ser de buena calidad (mínimo 1MB)</li>
+                        <li>La información debe ser real y verificable</li>
+                        <li>El menú debe tener precios actualizados</li>
+                        <li>Los horarios deben ser realistas y cumplibles</li>
+                        <li>La zona de entrega debe ser específica y clara</li>
+                    </ul>
+                </div>
+
+                <div class="success-box">
+                    <h4>✅ Tips para una aprobación rápida:</h4>
+                    <ul class="checklist">
+                        <li>Usa fotos profesionales de tus platillos</li>
+                        <li>Describe detalladamente cada platillo</li>
+                        <li>Incluye información de contacto verificable</li>
+                        <li>Especifica claramente tu zona de entrega</li>
+                        <li>Proporciona horarios realistas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Requisitos Repartidores -->
+            <div id="rep-req-tab" class="tab-content">
+                <h3>Requisitos para Repartidores</h3>
+                
+                <h4>📄 Documentación Obligatoria:</h4>
+                <ul class="checklist">
+                    <li>Mayor de 18 años (verificación con DNI)</li>
+                    <li>Licencia de conducir VIGENTE (según tipo de vehículo)</li>
+                    <li>Vehículo en buenas condiciones (moto, carro, bicicleta)</li>
+                    <li>Documentos de identidad completos (DNI frontal y reverso)</li>
+                    <li>Información bancaria (para recibir pagos)</li>
+                    <li>Contacto de emergencia (nombre y teléfono)</li>
+                    <li>Disponibilidad de horarios (mínimo 4 horas/día)</li>
+                    <li>Conocimiento básico de la ciudad</li>
+                </ul>
+
+                <h4>📸 Fotos Requeridas:</h4>
+                <ul class="checklist">
+                    <li>DNI/Identidad (frontal y reverso) - Foto clara</li>
+                    <li>Licencia de conducir (ambos lados)</li>
+                    <li>Foto del vehículo (completo, matrícula visible)</li>
+                    <li>Foto personal para perfil (tipo selfie profesional)</li>
+                    <li>Foto del casco (si usas moto)</li>
+                </ul>
+
+                <div class="alert-box">
+                    <h4>⚠️ Requisitos Especiales:</h4>
+                    <ul class="warning-list">
+                        <li>La licencia NO debe estar vencida (verificamos vigencia)</li>
+                        <li>El vehículo debe estar en buenas condiciones mecánicas</li>
+                        <li>Debes seleccionar al menos un horario disponible</li>
+                        <li>Todas las fotos deben ser claras y legibles</li>
+                        <li>El DNI y licencia deben corresponder a la misma persona</li>
+                        <li>Debes tener conocimiento básico de navegación GPS</li>
+                    </ul>
+                </div>
+
+                <div class="success-box">
+                    <h4>✅ Tips para repartidores exitosos:</h4>
+                    <ul class="checklist">
+                        <li>Mantén tu vehículo siempre limpio y funcional</li>
+                        <li>Usa una bolsa térmica para mantener la comida caliente</li>
+                        <li>Sé puntual y cortés con los clientes</li>
+                        <li>Mantén tu teléfono siempre cargado</li>
+                        <li>Conoce bien las rutas de tu zona</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proceso Paso a Paso -->
+        <div id="proceso" class="support-section">
+            <h2>🔄 Proceso Paso a Paso</h2>
+            
+            <div class="success-box">
+                <h4>1️⃣ Preparación (5-10 minutos)</h4>
+                <ul>
+                    <li>Ten a mano todos los documentos necesarios</li>
+                    <li>Toma fotos de buena calidad (usa buena iluminación)</li>
+                    <li>Verifica que tu información bancaria sea correcta</li>
+                    <li>Prepara la descripción de tu restaurante/disponibilidad</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h4>2️⃣ Completar el Formulario (15-30 minutos)</h4>
+                <ul>
+                    <li>Completa TODOS los campos obligatorios (marcados con *)</li>
+                    <li>Adjunta las fotos requeridas en formato JPG/PNG</li>
+                    <li>Revisa cuidadosamente la información antes de enviar</li>
+                    <li>Acepta términos y condiciones</li>
+                    <li>Haz doble clic en "Enviar" para confirmar</li>
+                </ul>
+            </div>
+
+            <div class="success-box">
+                <h4>3️⃣ Envío Automático al Correo</h4>
+                <ul>
+                    <li>El sistema generará un correo automático con toda tu información</li>
+                    <li>Se abrirá tu cliente de correo predeterminado (Gmail, Outlook, etc.)</li>
+                    <li>Verifica que toda la información esté incluida correctamente</li>
+                    <li>Las fotos se adjuntarán automáticamente</li>
+                    <li>Haz clic en "Enviar" para enviarlo a <strong>foodly12btpi1@gmail.com</strong></li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h4>4️⃣ Verificación y Revisión (24-48 horas)</h4>
+                <ul>
+                    <li>Recibirás confirmación automática de que recibimos tu información</li>
+                    <li>Nuestro equipo técnico revisará todos los documentos</li>
+                    <li>Verificaremos la autenticidad de la información</li>
+                    <li>Podríamos contactarte para aclaraciones o información adicional</li>
+                    <li>Te mantendremos informado del progreso por teléfono/correo</li>
+                </ul>
+            </div>
+
+            <div class="success-box">
+                <h4>5️⃣ Aprobación y Capacitación</h4>
+                <ul>
+                    <li>Te confirmaremos tu registro aprobado por teléfono y correo</li>
+                    <li>Programaremos una sesión de capacitación (virtual o presencial)</li>
+                    <li>Recibirás credenciales de acceso a la plataforma</li>
+                    <li>Te explicaremos todas las funciones disponibles</li>
+                    <li>¡Comenzarás a operar oficialmente con Foodly!</li>
+                    <li>Tendrás soporte técnico 24/7 durante los primeros 30 días</li>
+                </ul>
+            </div>
+
+            <div class="alert-box">
+                <h4>🚨 ¿Qué hacer si hay problemas?</h4>
+                <p>Si en cualquier momento del proceso tienes dificultades:</p>
+                <ul>
+                    <li><strong>Problema técnico:</strong> Usa el formulario de contacto rápido arriba</li>
+                    <li><strong>Correo no enviado:</strong> Copia la información y envíala manualmente</li>
+                    <li><strong>Documentos rechazados:</strong> Te contactaremos para explicarte qué corregir</li>
+                    <li><strong>Dudas generales:</strong> Llama al +504 9876-5432</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contacto -->
+        <div id="contacto" class="support-section">
+            <h2>📞 Contacto y Soporte Técnico</h2>
+            
+            <p style="text-align: center; font-size: 18px; margin-bottom: 30px;">
+                ¿Tienes dudas o problemas con tu registro? ¡Nuestro equipo está aquí para ayudarte!
+            </p>
+
+            <div class="contact-buttons">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=foodly12btpi1@gmail.com&su=Consulta%20sobre%20Afiliaci%C3%B3n%20-%20Soporte%20T%C3%A9cnico&body=Hola%20equipo%20de%20Foodly,%0A%0ATengo%20una%20consulta%20sobre%20el%20proceso%20de%20afiliaci%C3%B3n.%0A%0AINFORMACI%C3%93N%20DEL%20SOLICITANTE:%0ANombre%20completo:%20%0ATipo%20de%20afiliaci%C3%B3n:%20(Restaurante/Repartidor)%0ATel%C3%A9fono%20de%20contacto:%20%0ACorreo%20electr%C3%B3nico:%20%0A%0ACONSULTA%20ESPEC%C3%8DFICA:%0A%0A%0AINFORMACI%C3%93N%20ADICIONAL:%0A%C2%BFYa%20completaste%20el%20formulario%20de%20registro?%20(S%C3%AD/No)%0A%C2%BFQu%C3%A9%20tipo%20de%20ayuda%20necesitas?%0A%0AGracias%20por%20contactarnos.%0A%0ASaludos," 
+                   target="_blank" class="contact-btn btn-email">
+                    📧 Enviar Correo Detallado
+                </a>
+                
+                <a href="https://wa.me/50498765432?text=🍕%20*CONSULTA%20FOODLY*%20🍕%0A%0AHola%2C%20tengo%20una%20consulta%20sobre%20la%20afiliación%20a%20Foodly.%0A%0A*Tipo%20de%20afiliación:*%20(Restaurante/Repartidor)%0A*Mi%20consulta%20es:*%20%0A*Mi%20nombre:*%20%0A*Mi%20teléfono:*%20%0A%0A¡Gracias%20por%20la%20atención!" 
+                   target="_blank" class="contact-btn btn-whatsapp">
+                    💬 WhatsApp Directo
+                </a>
+                
+                <a href="tel:+50498765432" class="contact-btn btn-phone">
+                    📞 Llamada Directa
+                </a>
+            </div>
+
+            <div class="info-box">
+                <h4>📧 Correo Electrónico Principal:</h4>
+                <p style="text-align: center; font-size: 20px; font-weight: bold;">
+                    foodly12btpi1@gmail.com
+                </p>
+                <p style="text-align: center;">
+                    <strong>Importante:</strong> Todos los correos se responden en un máximo de 4 horas durante horario laboral.
+                </p>
+            </div>
+
+            <div class="success-box">
+                <h4>⏰ Horarios de Atención al Cliente:</h4>
+                <ul>
+                    <li><strong>Lunes a Viernes:</strong> 8:00 AM - 6:00 PM</li>
+                    <li><strong>Sábados:</strong> 9:00 AM - 4:00 PM</li>
+                    <li><strong>Domingos:</strong> 10:00 AM - 2:00 PM (Solo emergencias)</li>
+                    <li><strong>Feriados:</strong> Horarios especiales (publicados en redes sociales)</li>
+                </ul>
+            </div>
+
+            <div class="alert-box">
+                <h4>🚨 Para Emergencias Técnicas (24/7):</h4>
+                <p>Si tienes problemas urgentes que requieren atención inmediata:</p>
+                <ul>
+                    <li><strong>Teléfono de emergencia:</strong> +504 9876-5432</li>
+                    <li><strong>WhatsApp 24/7:</strong> +504 9876-5432</li>
+                    <li><strong>Correo urgente:</strong> foodly12btpi1@gmail.com (asunto: URGENTE)</li>
+                    <li><strong>Formulario rápido:</strong> Usa el formulario de contacto rápido arriba</li>
+                </ul>
+            </div>
+
+            <div class="success-box">
+                <h4>✅ Compromiso de Respuesta:</h4>
+                <ul class="checklist">
+                    <li><strong>Correos:</strong> Respuesta en máximo 4 horas</li>
+                    <li><strong>WhatsApp:</strong> Respuesta en máximo 30 minutos</li>
+                    <li><strong>Llamadas:</strong> Atención inmediata en horario laboral</li>
+                    <li><strong>Emergencias:</strong> Respuesta en máximo 15 minutos</li>
+                    <li><strong>Seguimiento:</strong> Actualización diaria del estado de tu registro</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Botón Flotante de Ayuda -->
+    <div class="help-float" onclick="scrollToContact()">
+        💬
+    </div>
+
+    <!-- Footer -->
+<footer>
+    <h3 style="color: white; margin-bottom: 20px;">🍕 Foodly - Tu Plataforma de Confianza 🍕</h3>
+    
+    <div class="footer-content">
+        <!-- Texto + botones -->
+        <div class="footer-text">
+            <p>
+                &copy; 2025 Foodly - Creado por estudiantes de duodécimo grado sección "1" promo 2025<br>
+                <strong>"Un mundo de sabores en tu puerta"</strong>
+            </p>
+
+            <div style="margin: 20px 0;">
+                                  <button onclick="location.href='afiliate.html'">← Volver a Afiliación</button>
+                                 <button onclick="location.href='inicio.html'">🏠 Página Principal</button>
+                                  <button onclick="scrollToTop()">⬆️ Ir Arriba</button>
+            </div>
+        </div>
+
+        <!-- Imagen QR -->
+        <img src="cod.png" alt="Código QR" class="qr">
+    </div>
+</footer>
+
+    <script>
+        // Función para mostrar/ocultar FAQs con animación mejorada
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            if (answer.classList.contains('active')) {
+                answer.classList.remove('active');
+                element.classList.remove('active');
+                setTimeout(() => {
+                    answer.style.display = 'none';
+                }, 300);
+            } else {
+                answer.style.display = 'block';
+                setTimeout(() => {
+                    answer.classList.add('active');
+                    element.classList.add('active');
+                }, 10);
+            }
+        }
+
+        // Función para cambiar tabs principales
+        function showTab(tabName) {
+            // Ocultar todos los tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remover active de todos los botones tab
+            const tabButtons = document.querySelectorAll('.tab');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Mostrar el tab seleccionado
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Activar el botón correspondiente
+            event.target.classList.add('active');
+        }
+
+        // Función para cambiar tabs de requisitos
+        function showReqTab(tabName) {
+            // Ocultar todos los tabs de requisitos
+            const reqTabs = document.querySelectorAll('#requisitos .tab-content');
+            reqTabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remover active de todos los botones tab de requisitos
+            const reqTabButtons = document.querySelectorAll('#requisitos .tab');
+            reqTabButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Mostrar el tab seleccionado
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Activar el botón correspondiente
+            event.target.classList.add('active');
+        }
+
+        // Función para enviar contacto rápido
+        function sendQuickContact() {
+            const contactType = document.getElementById('contactType').value;
+            const userName = document.getElementById('userName').value;
+            const userPhone = document.getElementById('userPhone').value;
+            const userEmail = document.getElementById('userEmail').value;
+            const userMessage = document.getElementById('userMessage').value;
+
+            // Validación básica
+            if (!contactType || !userName || !userPhone || !userMessage) {
+                alert('❌ Por favor completa todos los campos obligatorios.');
+                return;
+            }
+
+            // Crear el contenido del correo
+            const subject = encodeURIComponent(`CONSULTA RÁPIDA: ${contactType} - ${userName}`);
+            const currentDate = new Date().toLocaleString('es-HN');
+            
+            const body = encodeURIComponent(`
+🍕 CONSULTA RÁPIDA - FOODLY SOPORTE 🍕
+
+📅 FECHA Y HORA: ${currentDate}
+
+👤 INFORMACIÓN DEL SOLICITANTE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Nombre completo: ${userName}
+• Teléfono: ${userPhone}
+• Email: ${userEmail || 'No proporcionado'}
+
+🔍 TIPO DE CONSULTA: ${contactType}
+
+💬 DESCRIPCIÓN DETALLADA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${userMessage}
+
+📝 INFORMACIÓN ADICIONAL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Enviado desde: Página de Soporte Técnico
+• Método: Formulario de Contacto Rápido
+• Prioridad: Consulta General
+
+⚡ ACCIÓN REQUERIDA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Por favor, responder lo antes posible a:
+📞 Teléfono: ${userPhone}
+📧 Email: ${userEmail || 'Usar teléfono como contacto principal'}
+
+¡Gracias por contactar con Foodly!
+🚀 "Un mundo de sabores en tu puerta"
+            `);
+
+            // Crear el enlace mailto
+            const mailtoLink = `https://mail.google.com/mail/?view=cm&fs=1&to=foodly12btpi1@gmail.com&su=${subject}&body=${body}`;
+            
+            // Abrir el cliente de correo
+            window.open(mailtoLink, '_blank');
+            
+            // Mostrar confirmación
+            alert(`✅ ¡Perfecto ${userName}!\n\nTu consulta sobre "${contactType}" se está enviando automáticamente.\n\n📧 Se abrirá tu cliente de correo.\n📞 Te contactaremos al ${userPhone}\n⏰ Respuesta en máximo 4 horas.`);
+            
+            // Limpiar formulario
+            document.getElementById('quickContactForm').reset();
+        }
+
+        // Función para ir al contacto
+        function scrollToContact() {
+            document.getElementById('contacto').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Función para ir arriba
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Animaciones al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animar elementos al aparecer en viewport
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideInCard 0.8s ease-out';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.support-section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Mostrar mensaje de bienvenida
+            setTimeout(() => {
+                if (window.location.hash === '#welcome') {
+                    alert('🎉 ¡Bienvenido al Soporte Técnico de Foodly!\n\n✅ Aquí encontrarás toda la ayuda que necesitas\n📞 Si tienes dudas, usa nuestros canales de contacto\n🚀 ¡Estamos aquí para ayudarte a tener éxito!');
+                }
+            }, 1000);
+        });
+
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+                

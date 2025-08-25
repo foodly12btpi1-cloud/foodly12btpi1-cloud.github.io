@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodly - Afiliados</title>
+    <style>
+        /* ESTILOS GENERALES */
+        body {
+            margin: 0;
+            font-family: 'Century Gothic', 'Segoe UI', sans-serif;
+            background-color: #fff8f4;
+            font-size: 18px;
+            text-align: justify;
+            padding: 0;
+        }
+
+        /* TÍTULOS CENTRADOS Y EN ROSA */
+        h1, h2, h3, h4, h5, h6 {
+            text-align: center;
+            color: #16A085;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+        }
+
+        h2 {
+            font-size: 2em;
+        }
+
+        /* Justificar el texto de los párrafos */
+        p {
+            text-align: justify;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Asegurarse de que las imágenes no afecten el texto */
+        img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+        }
+
+        /* BANNER ENCABEZADO */
+        .banner {
+            background: linear-gradient(135deg, #16A085, #e74c12);
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .banner h1 {
+            color: white;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .banner p {
+            font-size: 1.3em;
+            text-align: center;
+        }
+
+        /* MENÚ NAV */
+        *{
+            margin: 0;
+            padding: 0;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+
+        a{
+            text-decoration: none;
+        }
+
+        ul{
+            list-style: none;
+        }
+
+        .title{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .title h1{
+            color: #fff;
+            font-size: 34px;
+            font-weight: 200;
+            text-align: center;
+        }
+
+        .navegacion{
+            width: 100%;
+            background: #e74c12;
+            display: flex;
+            justify-content: center;
+        }
+
+        .menu{
+            width: 1000px;
+            display: flex;
+            flex-wrap: wrap;
+            height: 90px;
+        }
+
+        .menu li{
+            flex-basis: 0;
+            flex-grow: 1;
+            border-right: 1px solid #f39c12;
+            position: relative;
+        }
+
+        .menu .first-item{
+            border-left: 1px solid #f39c12;
+        }
+
+        .menu li a{
+            display: flex;
+            flex-direction: column;
+            font-size: 18px;
+        }
+
+        .menu .imagen{
+            position: absolute;
+            bottom: 0;
+            right: 30px;
+            width: 0%;
+            z-index: 20;
+            -webkit-transition: all 300ms cubic-bezier(0.445, 0.050, 0.550, 0.950); 
+            -moz-transition: all 300ms cubic-bezier(0.445, 0.050, 0.550, 0.950); 
+            -o-transition: all 300ms cubic-bezier(0.445, 0.050, 0.550, 0.950); 
+            transition: all 300ms cubic-bezier(0.445, 0.050, 0.550, 0.950);
+            -webkit-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.51);
+            -moz-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.51);
+            box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.51);
+        }
+
+        .menu li a .text-item{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            top: 0%;
+            position: absolute;
+            z-index: 10;
+            -webkit-transition: all 500ms cubic-bezier(0.175, 0.885, 0.320, 1.275); 
+            -moz-transition: all 500ms cubic-bezier(0.175, 0.885, 0.320, 1.275); 
+            -o-transition: all 500ms cubic-bezier(0.175, 0.885, 0.320, 1.275); 
+            transition: all 500ms cubic-bezier(0.175, 0.885, 0.320, 1.275);
+        }
+
+        .menu li a .down-item{
+            position: absolute;
+            top: 0%;
+            width: 100%;
+            height: 100%;
+            background: #e74c12;
+            -webkit-transition: all 200ms cubic-bezier(0.215, 0.610, 0.355, 1.000); 
+            -moz-transition: all 200ms cubic-bezier(0.215, 0.610, 0.355, 1.000); 
+            -o-transition: all 200ms cubic-bezier(0.215, 0.610, 0.355, 1.000); 
+            transition: all 200ms cubic-bezier(0.215, 0.610, 0.355, 1.000);
+        }
+
+        .menu li:hover .down-item, .menu li:hover .text-item{
+            top: 100%;
+            height: 115%;
+        }
+
+        .menu li:hover .imagen{
+            width: 100%;
+            right: 0px;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .container {
+            padding: 50px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* Secciones específicas */
+        .affiliate-section {
+            background: white;
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, #16A085, #1ABC9C);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .commission-example {
+            background: #f8f9fa;
+            padding: 25px;
+            border-left: 5px solid #16A085;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .benefit-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .benefit-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #16A085;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #e74c12, #f39c12);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 10px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 18, 0.4);
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+            margin: 20px 0;
+        }
+
+        footer {
+            background-color: #e74c12;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .banner h1 {
+                font-size: 2em;
+            }
+            
+            .menu {
+                width: 100%;
+                flex-direction: column;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner Principal -->
+    <div class="banner">
+        <h1>¡Únete a Foodly!</h1>
+        <p>La plataforma de delivery que impulsa tu negocio</p>
+    </div>
+
+    <!-- Menú de Navegación -->
+    <nav class="navegacion">
+        <ul class="menu">
+            <li class="first-item">
+                <a href="#inicio">
+                    <div class="text-item">Inicio</div>
+                    <div class="down-item"></div>
+                </a>
+            </li>
+            <li>
+                <a href="#afiliacion">
+                    <div class="text-item">Afiliación</div>
+                    <div class="down-item"></div>
+                </a>
+            </li>
+            <li>
+                <a href="#costos">
+                    <div class="text-item">Costos</div>
+                    <div class="down-item"></div>
+                </a>
+            </li>
+            <li>
+                <a href="#comisiones">
+                    <div class="text-item">Comisiones</div>
+                    <div class="down-item"></div>
+                </a>
+            </li>
+            <li>
+                <a href="#contacto">
+                    <div class="text-item">Contacto</div>
+                    <div class="down-item"></div>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+        <!-- Sección de Política de Afiliación -->
+        <section id="afiliacion" class="affiliate-section">
+            <h1>Política de Afiliación</h1>
+            
+            <div class="highlight">
+                <h3>🎉 ¡3 Meses Completamente GRATIS!</h3>
+                <p>Tanto restaurantes como repartidores (mototaxistas) pueden usar Foodly sin costo alguno durante los primeros 3 meses. ¡Es tu oportunidad de probar nuestra plataforma, adaptarte y comenzar a generar ingresos!</p>
+            </div>
+
+            <h2>¿Quién puede afiliarse?</h2>
+            <div class="benefit-list">
+                <div class="benefit-item">
+                    <h3>🍽️ Restaurantes</h3>
+                    <p>Cualquier restaurante, cafetería, comida rápida o negocio gastronómico puede unirse a nuestra plataforma y comenzar a recibir pedidos online.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>🏍️ Repartidores</h3>
+                    <p>Mototaxistas y repartidores independientes pueden registrarse para generar ingresos extra entregando pedidos en su zona.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Costos -->
+        <section id="costos" class="affiliate-section">
+            <h1>Estructura de Costos</h1>
+            
+            <div class="pricing-card">
+                <h2>Tarifa Mensual</h2>
+                <h1 style="color: white;">L. 100</h1>
+                <p>Por afiliado a partir del 4º mes</p>
+                <p>✅ Aplica tanto para restaurantes como repartidores</p>
+                <p>✅ Sin costos de setup o instalación</p>
+                <p>✅ Soporte técnico incluido</p>
+            </div>
+
+            <p>Este modelo te permite conocer la plataforma, adaptarte a nuestro sistema y comenzar a generar ingresos antes de realizar cualquier pago. Creemos en el éxito mutuo y queremos que pruebes los beneficios de Foodly sin riesgo.</p>
+        </section>
+
+        <!-- Sección de Comisiones -->
+        <section id="comisiones" class="affiliate-section">
+            <h1>Sistema de Comisiones</h1>
+            
+            <p>Foodly maneja un sistema transparente de comisiones que nos permite mantener la plataforma funcionando mientras tú generas ingresos. Aplicamos una comisión del 10% sobre el precio tanto del producto como del delivery.</p>
+
+            <div class="commission-example">
+                <h3>📊 Ejemplo de Comisión:</h3>
+                <p><strong>Precio del platillo:</strong> L. 100</p>
+                <p><strong>Costo de delivery:</strong> L. 20</p>
+                <p><strong>Lo que paga el cliente:</strong> L. 132 (L. 110 + L. 22)</p>
+                <hr style="margin: 15px 0; border: 1px solid #ddd;">
+                <p><strong>Restaurante recibe:</strong> L. 100 (precio original)</p>
+                <p><strong>Repartidor recibe:</strong> L. 20 (tarifa original)</p>
+                <p><strong>Comisión Foodly:</strong> L. 12 (10% de cada servicio)</p>
+            </div>
+
+            <div class="highlight">
+                <h3>🔍 ¿Por qué este sistema?</h3>
+                <p>Este modelo nos permite ofrecerte pagos automáticos, soporte técnico, mantenimiento de la plataforma y crecimiento constante del negocio, mientras tú te enfocas en lo que mejor sabes hacer.</p>
+            </div>
+        </section>
+
+        <!-- Sección de Pagos Automáticos -->
+        <section class="affiliate-section">
+            <h1>Pagos Automáticos</h1>
+            
+            <p>Una de las ventajas más grandes de Foodly es nuestro sistema de pagos automáticos. Olvídate de esperar por transferencias manuales o procesos complicados.</p>
+
+            <div class="benefit-list">
+                <div class="benefit-item">
+                    <h3>💳 Para Restaurantes</h3>
+                    <p>Recibe tus pagos directamente en tu cuenta bancaria registrada. Solo necesitas proporcionar tu número de cuenta al momento de la afiliación.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>💰 Para Repartidores</h3>
+                    <p>Tus ganancias se depositan automáticamente en tu cuenta. Registra tu información bancaria de forma segura en tu perfil.</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <p><strong>Nota importante:</strong> Toda la información financiera se maneja con los más altos estándares de seguridad. Los usuarios de la app solo ven la información pública necesaria para realizar sus pedidos.</p>
+            </div>
+        </section>
+
+        <!-- Sección de Beneficios -->
+        <section class="affiliate-section">
+            <h1>¿Por qué elegir Foodly?</h1>
+            
+            <div class="benefit-list">
+                <div class="benefit-item">
+                    <h3>🚀 Crecimiento Garantizado</h3>
+                    <p>Accede a miles de clientes potenciales en tu área y haz crecer tu negocio.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>📱 Tecnología Avanzada</h3>
+                    <p>Plataforma moderna, fácil de usar y en constante actualización.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>💪 Soporte 24/7</h3>
+                    <p>Nuestro equipo está siempre disponible para ayudarte a resolver cualquier duda.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>📈 Reportes Detallados</h3>
+                    <p>Conoce tus ventas, horarios pico y optimiza tu negocio con datos reales.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="affiliate-section" style="text-align: center;">
+            <h1>¡Comienza Hoy Mismo!</h1>
+            <p>No esperes más para formar parte de la revolución del delivery en Honduras. Regístrate ahora y comienza tu período de prueba gratuito de 3 meses.</p>
+            
+            <a href="#registro-restaurante" class="cta-button">Registrar Restaurante</a>
+            <a href="#registro-repartidor" class="cta-button">Registrar como Repartidor</a>
+            
+            <div style="margin-top: 30px;">
+                <p><strong>¿Tienes preguntas?</strong> Contáctanos y te ayudamos a resolver todas tus dudas.</p>
+                <a href="#contacto" class="cta-button" style="background: linear-gradient(135deg, #16A085, #1ABC9C);">Contactar Soporte</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-text">
+      <p>
+        &copy; Foodly creado por los estudiantes de duodécimo grado sección "1" promo 2025<br>
+        "Un mundo de sabores en tu puerta"
+      </p>
+      <button onclick="location.href='soporte_foodly.html'">Soporte Técnico</button>
+    </div>
+    <img src="cod.png" alt="Código QR" class="qr">
+  </div>
+</footer>
+</body>
+</html>

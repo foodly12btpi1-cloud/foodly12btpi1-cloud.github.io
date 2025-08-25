@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FOODLY</title>
+  <link rel="stylesheet" href="preguntas.css">
+</head>
+<body>
+
+  <!-- BANNER -->
+  <div class="banner">
+  </div>
+
+  <!-- MENÚ -->
+    
+   	<nav class="navegacion">
+		<ul class="menu">
+
+			<li class="first-item">
+				<a href="inicio.html">
+					<img src="inicio.png" alt="" class="imagen">
+					<span class="text-item">Inicio</span>
+					<span class="down-item"></span>
+                    
+				</a>
+			</li>
+
+			<li>
+				<a href="menu.html">
+					<img src="menu.png" alt="" class="imagen">
+					<span class="text-item">El menu</span>
+					<span class="down-item"></span>
+				</a>
+			</li>
+
+			<li>
+				<a href="quienes.html">
+					<img src="quienes.png" alt="" class="imagen">
+					<span class="text-item">Quienes somos</span>
+					<span class="down-item"></span>
+				</a>
+			</li>
+
+			<li>
+				<a href="afiliate.html">
+					<img src="afiliate.png" alt="" class="imagen">
+					<span class="text-item">Afiliate</span>
+					<span class="down-item"></span>
+				</a>
+            </li>
+            <li>
+				<a href="preguntas.html">
+					<img src="preguntas.png" alt="" class="imagen">
+					<span class="text-item">Preguntas frecuentes</span>
+					<span class="down-item"></span>
+				</a>
+            </li>
+            <li>
+				<a href="contacto.html">
+					<img src="contacto.png" alt="" class="imagen">
+					<span class="text-item">Contacto</span>
+					<span class="down-item"></span>
+				</a>
+            </li>
+        </ul>
+	</nav>
+    
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preguntas Frecuentes - Foodly</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f7fa;
+    margin: 0;
+    padding: 40px 20px;
+    color: #444;
+  }
+  .container {
+    max-width: 850px;
+    margin: auto;
+    background: #fff;
+    padding: 40px 50px;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+  }
+  h1 {
+    color: #e94e1b;
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+  .faq-item {
+    border-bottom: 1px solid #ddd;
+    padding: 20px 0;
+  }
+  .faq-question {
+    font-weight: 700;
+    font-size: 20px;
+    cursor: pointer;
+    position: relative;
+    padding-right: 40px;
+    transition: color 0.3s ease;
+  }
+  .faq-question:hover {
+    color: #e94e1b;
+  }
+  .faq-question::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    font-weight: 900;
+    color: #e94e1b;
+    transition: transform 0.4s ease;
+  }
+  .faq-question.active::after {
+    content: '−';
+    transform: translateY(-50%) rotate(180deg);
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #555;
+    margin-top: 12px;
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .faq-answer.open {
+    max-height: 500px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+      
+      
+    <h1>Preguntas Frecuentes (FAQ)</h1>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Qué es Foodly?</div>
+      <div class="faq-answer">
+        Foodly es una aplicación móvil que conecta usuarios con restaurantes locales para descubrir, pedir y recibir comida rápida y personalizada.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Cómo puedo hacer un pedido?</div>
+      <div class="faq-answer">
+        Solo debes buscar tu restaurante favorito o la categoría de comida que prefieras, seleccionar los productos y realizar el pago integrado a través de la app.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Cuáles son los métodos de pago disponibles?</div>
+      <div class="faq-answer">
+        Puedes pagar con PayPal, tarjetas de crédito o débito, y próximamente con otros métodos según la región.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Foodly cobra alguna comisión?</div>
+      <div class="faq-answer">
+        Sí, Foodly cobra una comisión por cada pedido realizado y también ofrece una suscripción premium con beneficios como envíos gratis.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Puedo afiliar mi restaurante a Foodly?</div>
+      <div class="faq-answer">
+        Sí, los restaurantes pueden afiliarse gratis durante los primeros 3 meses y luego pagar una tarifa mensual fija.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Cómo protege Foodly mis datos personales?</div>
+      <div class="faq-answer">
+        Foodly utiliza autenticación segura con Firebase Auth y almacena la información en Firestore, garantizando privacidad y seguridad.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Puedo hacer pedidos desde cualquier lugar?</div>
+      <div class="faq-answer">
+        Sí, siempre que haya restaurantes disponibles en la zona que seleccionas dentro de la aplicación.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Qué hago si mi pedido tiene algún problema?</div>
+      <div class="faq-answer">
+        Puedes contactar al soporte de Foodly a través del correo foodly@gmail.com o los números de contacto disponibles en la app para resolver cualquier inconveniente.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Hay una suscripción premium?</div>
+      <div class="faq-answer">
+        Sí, ofrecemos una suscripción premium que incluye beneficios como envíos gratis y ofertas exclusivas.
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  const questions = document.querySelectorAll('.faq-question');
+  questions.forEach(q => {
+    q.addEventListener('click', () => {
+      q.classList.toggle('active');
+      const answer = q.nextElementSibling;
+      if(answer.classList.contains('open')){
+        answer.classList.remove('open');
+      } else {
+        answer.classList.add('open');
+      }
+    });
+  });
+</script>
+</body>
+</html>
+    
+    
+<footer>
+  <div class="footer-content">
+    <div class="footer-text">
+      <p>
+        &copy; Foodly creado por los estudiantes de duodécimo grado sección "1" promo 2025<br>
+        "Un mundo de sabores en tu puerta"
+      </p>
+      <button onclick="location.href='soporte_foodly.html'">Soporte Técnico</button>
+    </div>
+    <img src="cod.png" alt="Código QR" class="qr">
+  </div>
+</footer>
+    
+    </section>
+
+</body>
+</html>
